@@ -181,7 +181,7 @@ async function putManifestWithTags(params: CommonParams, manifest: ManifestConta
 
 		let res = await requestEnsureAuthenticated(params, httpOptions, ociRef);
 		if (!res) {
-			output.write('Request failed', LogLevel.Error);
+			output.write(`Request failed (PUT manifest for tag '${tag}'). Auth or network issue; ensure the registry token has push scope.`, LogLevel.Error);
 			return;
 		}
 
@@ -193,7 +193,7 @@ async function putManifestWithTags(params: CommonParams, manifest: ManifestConta
 
 			res = await requestEnsureAuthenticated(params, httpOptions, ociRef);
 			if (!res) {
-				output.write('Request failed', LogLevel.Error);
+				output.write(`Request failed (PUT manifest for tag '${tag}'). Auth or network issue; ensure the registry token has push scope.`, LogLevel.Error);
 				return;
 			}
 		}
@@ -202,7 +202,7 @@ async function putManifestWithTags(params: CommonParams, manifest: ManifestConta
 
 		if (statusCode !== 201) {
 			const parsed = JSON.parse(resBody?.toString() || '{}');
-			output.write(`Failed to PUT manifest for tag ${tag}\n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
+			output.write(`Failed to PUT manifest for tag '${tag}' (HTTP ${statusCode})\n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
 			return;
 		}
 
@@ -250,7 +250,7 @@ async function putBlob(params: CommonParams, blobPutLocationUriPath: string, oci
 
 	const res = await requestEnsureAuthenticated(params, { type: 'PUT', url, headers, data: contents }, ociRef);
 	if (!res) {
-		output.write('Request failed', LogLevel.Error);
+		output.write(`Request failed (PUT blob '${name}'). Auth or network issue; ensure the registry token has push scope.`, LogLevel.Error);
 		return false;
 	}
 
@@ -258,7 +258,7 @@ async function putBlob(params: CommonParams, blobPutLocationUriPath: string, oci
 
 	if (statusCode !== 201) {
 		const parsed = JSON.parse(resBody?.toString() || '{}');
-		output.write(`${statusCode}: Failed to upload blob '${digest}' to '${url}' \n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
+		output.write(`Failed to upload blob '${digest}' (HTTP ${statusCode})\n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
 		return false;
 	}
 
@@ -354,7 +354,7 @@ async function postUploadSessionId(params: CommonParams, ociRef: OCIRef | OCICol
 	const res = await requestEnsureAuthenticated(params, { type: 'POST', url, headers: {} }, ociRef);
 
 	if (!res) {
-		output.write('Request failed', LogLevel.Error);
+		output.write(`Request failed (POST ${url}). Auth or network issue; ensure the registry token has push scope.`, LogLevel.Error);
 		return;
 	}
 
@@ -373,7 +373,7 @@ async function postUploadSessionId(params: CommonParams, ociRef: OCIRef | OCICol
 		// Any other statusCode besides 202 is unexpected
 		// https://github.com/opencontainers/distribution-spec/blob/main/spec.md#error-codes
 		const parsed = JSON.parse(resBody?.toString() || '{}');
-		output.write(`${url}: Unexpected status code '${statusCode}' \n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
+		output.write(`Failed to get upload session (HTTP ${statusCode})\n${JSON.stringify(parsed, undefined, 4)}`, LogLevel.Error);
 		return undefined;
 	}
 }

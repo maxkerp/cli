@@ -46,6 +46,7 @@ export async function doPublishCommand(params: CommonParams, version: string, oc
 	const publishedTags = await getPublishedTags(params, ociRef);
 
 	if (!publishedTags) {
+		output.write(`(!) ERR: Could not fetch published tags for '${ociRef.resource}'. Check registry access and authentication (pull).`, LogLevel.Error);
 		return;
 	}
 
@@ -56,7 +57,7 @@ export async function doPublishCommand(params: CommonParams, version: string, oc
 		const pathToTgz = path.join(outputDir, archiveName);
 		const digest = await pushOCIFeatureOrTemplate(params, ociRef, pathToTgz, semanticTags, collectionType, annotations);
 		if (!digest) {
-			output.write(`(!) ERR: Failed to publish ${collectionType}: '${ociRef.resource}'`, LogLevel.Error);
+			output.write(`(!) ERR: Failed to publish ${collectionType}: '${ociRef.resource}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
 			return;
 		}
 		output.write(`Published ${collectionType}: '${ociRef.id}'`, LogLevel.Info);

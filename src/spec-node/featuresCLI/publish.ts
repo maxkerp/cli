@@ -97,7 +97,7 @@ async function featuresPublish({
 
         const publishResult = await doPublishCommand(params, f.version, featureRef, outputDir, collectionType, archiveName, featureAnnotations);
         if (!publishResult) {
-            output.write(`(!) ERR: Failed to publish '${resource}'`, LogLevel.Error);
+            output.write(`(!) ERR: Failed to publish '${resource}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
             process.exit(1);
         }
 
@@ -123,7 +123,7 @@ async function featuresPublish({
 
                 const publishResult = await doPublishCommand(params, f.version, legacyFeatureRef, outputDir, collectionType, archiveName, featureAnnotations);
                 if (!publishResult) {
-                    output.write(`(!) ERR: Failed to publish '${legacyResource}'`, LogLevel.Error);
+                    output.write(`(!) ERR: Failed to publish '${legacyResource}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
                     process.exit(1);
                 }
 
@@ -153,7 +153,7 @@ async function featuresPublish({
     }
 
     if (! await doPublishMetadata(params, featureCollectionRef, outputDir, collectionType)) {
-        output.write(`(!) ERR: Failed to publish '${featureCollectionRef.registry}/${featureCollectionRef.path}'`, LogLevel.Error);
+        output.write(`(!) ERR: Failed to publish '${featureCollectionRef.registry}/${featureCollectionRef.path}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
         process.exit(1);
     }
 

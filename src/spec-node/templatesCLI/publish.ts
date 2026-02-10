@@ -97,7 +97,7 @@ async function templatesPublish({
 
         const publishResult = await doPublishCommand(params, t.version, templateRef, outputDir, collectionType, archiveName, templateAnnotations);
         if (!publishResult) {
-            output.write(`(!) ERR: Failed to publish '${resource}'`, LogLevel.Error);
+            output.write(`(!) ERR: Failed to publish '${resource}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
             process.exit(1);
         }
 
@@ -119,7 +119,7 @@ async function templatesPublish({
     }
 
     if (! await doPublishMetadata(params, templateCollectionRef, outputDir, collectionType)) {
-        output.write(`(!) ERR: Failed to publish '${templateCollectionRef.registry}/${templateCollectionRef.path}'`, LogLevel.Error);
+        output.write(`(!) ERR: Failed to publish '${templateCollectionRef.registry}/${templateCollectionRef.path}'. See messages above for details; use --log-level trace for full HTTP/registry output.`, LogLevel.Error);
         process.exit(1);
     }
 

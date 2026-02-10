@@ -502,7 +502,8 @@ export async function getPublishedTags(params: CommonParams, ref: OCIRef): Promi
 		// Return published tags from the registry as-is, meaning:
 		// - Not necessarily sorted
 		// - *Including* major/minor/latest tags
-		return publishedVersionsResponse.tags;
+		// Some registries omit "tags" for an empty repo (OCI allows this).
+		return publishedVersionsResponse.tags ?? [];
 	} catch (e) {
 		output.write(`Failed to parse published versions: ${e}`, LogLevel.Error);
 		return;
